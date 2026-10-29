@@ -393,21 +393,32 @@ export function MusicToggle({ status, visible, onToggle }: { status: MusicStatus
   const shown = useRef(false);
 
   useEffect(() => {
-    if (!playing || shown.current) return;
+    if (!playing) {
+      setToast(false);
+      return;
+    }
+    if (shown.current) return;
     shown.current = true;
     setToast(true);
-    const timer = window.setTimeout(() => setToast(false), 4200);
+    const timer = window.setTimeout(() => setToast(false), 3200);
     return () => window.clearTimeout(timer);
   }, [playing]);
 
   return (
     <div className={`music${visible ? ' is-visible' : ''}`}>
-      <span className={`music-toast${toast ? ' is-shown' : ''}`} role="status" lang="en">
-        <NoteIcon className="music-toast__icon" />
-        <span>
-          {MUSIC.title} <em>— {MUSIC.artist}</em>
+      {toast && (
+        <span
+          className="music-toast is-shown"
+          role="status"
+          lang="en"
+          onClick={() => setToast(false)}
+        >
+          <NoteIcon className="music-toast__icon" />
+          <span>
+            {MUSIC.title} <em>— {MUSIC.artist}</em>
+          </span>
         </span>
-      </span>
+      )}
       <button
         type="button"
         className={`music-btn${playing ? ' is-playing' : ''}`}

@@ -211,7 +211,7 @@ class MusicEngine {
   private initAudio() {
     const a = new Audio();
     a.src = MUSIC.fileUrl;
-    a.loop = false;
+    a.loop = true;
     a.preload = 'auto';
     a.setAttribute('playsinline', '');
     a.setAttribute('webkit-playsinline', '');
@@ -232,9 +232,15 @@ class MusicEngine {
       a.currentTime = MUSIC.fileStartSeconds;
       if (this.want) void a.play().catch(() => undefined);
     });
+    a.addEventListener('timeupdate', () => {
+      // Keep repeating continuously throughout the invite session
+      if (this.want && a.duration && a.currentTime >= a.duration - 0.25) {
+        a.currentTime = MUSIC.fileStartSeconds;
+        void a.play().catch(() => undefined);
+      }
+    });
     a.addEventListener('pause', () => {
-      if (this.want && !this.suspended && !a.ended && a.currentTime < (a.duration || Infinity) - 0.3) {
-        this.want = false;
+      if (!this.want) {
         this.setStatus('paused');
       }
     });
@@ -265,17 +271,20 @@ class MusicEngine {
     try {
       const YT = await loadYouTubeApi();
       const host = document.createElement('div');
+      host.id = 'yt-music-host';
       host.setAttribute('aria-hidden', 'true');
       host.style.cssText =
-        'position:fixed;left:-420px;top:-420px;width:200px;height:200px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1;';
+        'position:fixed;width:0px;height:0px;left:-99999px;top:-99999px;opacity:0;pointer-events:none;overflow:hidden;z-index:-99999;visibility:hidden;background:transparent;border:none;';
       const mount = document.createElement('div');
+      mount.id = 'yt-music-mount';
+      mount.style.cssText = 'width:0px;height:0px;opacity:0;visibility:hidden;background:transparent;';
       host.appendChild(mount);
       document.body.appendChild(host);
       this.kind = 'yt';
       const origin = /^https?:$/.test(location.protocol) ? { origin: location.origin } : {};
       this.player = new YT.Player(mount, {
-        width: 200,
-        height: 200,
+        width: 1,
+        height: 1,
         videoId: MUSIC.youtube[0].id,
         playerVars: {
           autoplay: 0,

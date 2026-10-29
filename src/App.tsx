@@ -6,9 +6,11 @@ import { useLang } from './i18n';
 import { useMusic } from './hooks/useMusic';
 import { computeGeo, readViewport } from './lib/geometry';
 
-/** Unboxing choreography: relaxed, elegant timing */
-const NEXT: Partial<Record<Stage, Stage>> = { opening: 'rising', rising: 'handoff', handoff: 'settle', settle: 'done' };
-const DURATION: Partial<Record<Stage, number>> = { opening: 4000, rising: 1400, handoff: 400, settle: 150 };
+export type Stage = 'sealed' | 'opening' | 'reveal' | 'done';
+
+/** Unboxing choreography: original relaxed, majestic timing */
+const NEXT: Partial<Record<Stage, Stage>> = { opening: 'reveal', reveal: 'done' };
+const DURATION: Partial<Record<Stage, number>> = { opening: 4000, reveal: 1200 };
 
 export default function App() {
   const isDirectOpen = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('open') === 'true';
@@ -82,28 +84,25 @@ export default function App() {
       <Backdrop />
 
       <main className={`page${pageVisible ? ' is-visible' : ''}`} aria-hidden={!pageVisible}>
-          <p className="eyebrow-lux lang-fade">
-            <span className="eyebrow-line" />
-            <span className="eyebrow-text">{t.invited}</span>
-            <span className="eyebrow-line" />
-          </p>
+        <div ref={pageCardRef} className="hero-page-wrapper">
+          <InvitationCard preview={false} />
+        </div>
 
-          <div ref={pageCardRef} className="page-card" style={{ width: geo.cardW }}>
-            <InvitationCard />
-          </div>
+        <Countdown />
+        <SaveTheDate />
+        <Schedule />
+        <Venue />
+        <Guidelines />
+        <Gratitude />
+        <Footer />
+      </main>
 
-          <Countdown />
-          <SaveTheDate />
-          <Schedule />
-          <Venue />
-          <Guidelines />
-          <Gratitude />
-          <Footer />
-        </main>
       {stage !== 'done' && <EnvelopeScene stage={stage} geo={geo} ready={ready} onOpen={open} targetRef={pageCardRef} />}
 
-      <MusicToggle status={music.status} visible={stage !== 'sealed'} onToggle={music.toggle} />
-      <LangToggle visible={stage !== 'sealed'} />
+      <div className={`top-controls${stage !== 'sealed' ? ' is-visible' : ''}`}>
+        <MusicToggle status={music.status} visible={stage !== 'sealed'} onToggle={music.toggle} />
+        <LangToggle visible={stage !== 'sealed'} />
+      </div>
     </>
   );
 }

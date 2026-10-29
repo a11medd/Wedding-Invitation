@@ -38,7 +38,7 @@ const en: Dict = {
   cta: 'Click To Open',
   soundHint: 'For the full experience, kindly turn your sound on',
   openAria: 'Open the wedding invitation of Ahmed and Aya',
-  hero: { kicker: 'The Wedding Celebration of', groom: 'Ahmed', bride: 'Aya', amp: '&', namesAria: 'Ahmed and Aya', date: '27 · 01 · 2027' },
+  hero: { kicker: 'Our Wedding', groom: 'Ahmed', bride: 'Aya', amp: '&', namesAria: 'Ahmed and Aya', date: '27 · 01 · 2027' },
   invite: {
     title: 'Wedding Invitation',
     salutation: 'Dear Family & Friends',
@@ -121,7 +121,7 @@ const ar: Dict = {
   cta: 'اضغط لفتح الدعوة',
   soundHint: 'لتجربة أجمل، يُرجى تشغيل الصوت',
   openAria: 'افتح دعوة زفاف أحمد & آية',
-  hero: { kicker: 'حفل زفاف', groom: 'أحمد', bride: 'آية', amp: '&', namesAria: 'أحمد & آية', date: '٢٧ يناير ٢٠٢٧' },
+  hero: { kicker: 'زفافنا', groom: 'أحمد', bride: 'آية', amp: '&', namesAria: 'أحمد & آية', date: '٢٧ يناير ٢٠٢٧' },
   invite: {
     title: 'دعوة زفاف',
     salutation: 'أهلنا وأصدقاءنا الأعزاء',

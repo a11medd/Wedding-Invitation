@@ -1,3 +1,42 @@
+
+/* ════════════════════════════════════════════════════════════════
+   Top Controls Flex Container (Always guarantees crisp gap)
+   ════════════════════════════════════════════════════════════════ */
+.top-controls {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  right: clamp(14px, 3.5vw, 24px);
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  direction: ltr !important;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+.top-controls.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Ensure any audio/youtube iframe never creates a white box */
+#yt-music-host,
+#yt-music-mount,
+iframe {
+  position: fixed !important;
+  left: -99999px !important;
+  top: -99999px !important;
+  width: 0 !important;
+  height: 0 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  z-index: -99999 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
 @import "tailwindcss";
 
 @theme {
@@ -128,7 +167,7 @@ a,
   justify-content: center;
   touch-action: none;
   opacity: 0;
-  transition: opacity 1.4s ease;
+  transition: opacity 0.5s ease;
 }
 .scene.is-ready {
   opacity: 1;
@@ -189,7 +228,7 @@ a,
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  z-index: 1;
+  z-index: 4;
   opacity: 0;
   visibility: hidden;
   will-change: transform, opacity;
@@ -225,19 +264,20 @@ a,
     transform: translate3d(-50%, -50%, 0) scale(1);
     visibility: visible;
   }
-  68% {
+  75% {
     opacity: 1;
     transform: translate3d(-50%, -50%, 0) scale(1);
     visibility: visible;
   }
-  88%, 100% {
+  92%, 100% {
     opacity: 0;
-    transform: translate3d(-50%, -50%, 0) scale(0.96);
+    transform: translate3d(-50%, -50%, 0) scale(0.98);
     visibility: hidden;
   }
 }
 
-/* Completely hidden during rising, handoff, settle */
+.scene.stage-reveal .invited-hero,
+.scene.stage-done .invited-hero,
 .scene.stage-rising .invited-hero,
 .scene.stage-handoff .invited-hero,
 .scene.stage-settle .invited-hero {
@@ -282,6 +322,7 @@ html[lang="ar"] .invited-hero__formal {
   word-spacing: 0.14em;
   text-transform: none;
   padding-left: 0;
+  color: #323D2E;
 }
 
 html[lang="ar"] .invited-hero__script {
@@ -292,6 +333,7 @@ html[lang="ar"] .invited-hero__script {
   letter-spacing: 0;
   margin-top: clamp(2px, 0.8vw, 8px);
   text-transform: none;
+  color: #323D2E;
 }
 
 .env-float {
@@ -332,6 +374,8 @@ html[lang="ar"] .invited-hero__script {
   outline: none;
   -webkit-user-select: none;
   user-select: none;
+  background: #ffffff;
+  border-radius: 4px;
 }
 .envelope:focus-visible {
   box-shadow:
@@ -387,6 +431,11 @@ html[lang="ar"] .invited-hero__script {
   border-radius: 8px;
   transform: translateZ(-2px);
   box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.7);
+  opacity: 1;
+  transition: opacity 1.2s cubic-bezier(0.32, 0.08, 0.24, 1);
+}
+.scene:not(.stage-sealed) .env-back {
+  opacity: 0;
 }
 .env-back__img {
   position: absolute;
@@ -612,25 +661,22 @@ html[lang="ar"] .scene-eyebrow {
   transition: filter 1.3s ease, transform 1.1s cubic-bezier(0.45, 0, 0.7, 0.35), opacity 1.2s ease 0.2s;
 }
 
-.scene:not(.stage-sealed) .env-back,
-.scene:not(.stage-sealed) .env-shadow {
-  opacity: 0;
-}
-
-.scene.stage-rising .env-back,
-.scene.stage-handoff .env-back,
-.scene.stage-settle .env-back,
-.scene.stage-rising .env-shadow,
-.scene.stage-handoff .env-shadow,
-.scene.stage-settle .env-shadow,
-.scene.stage-rising .env-gate-flap--left,
-.scene.stage-handoff .env-gate-flap--left,
-.scene.stage-settle .env-gate-flap--left,
-.scene.stage-rising .env-gate-flap--right,
-.scene.stage-handoff .env-gate-flap--right,
-.scene.stage-settle .env-gate-flap--right {
-  display: none !important;
+.scene.stage-reveal {
   opacity: 0 !important;
+  transform: scale(1.05);
+  filter: blur(5px);
+  pointer-events: none !important;
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.9s ease;
+}
+.scene.stage-reveal .env-back,
+.scene.stage-reveal .env-shadow,
+.scene.stage-reveal .env-gate-flap--left,
+.scene.stage-reveal .env-gate-flap--right {
+  opacity: 0;
+  transition: opacity 0.8s ease;
 }
 
 /* ════════════════════════════════════════════════════════════════
@@ -643,7 +689,7 @@ html[lang="ar"] .scene-eyebrow {
   overflow-x: clip;
   min-height: 100vh;
   min-height: 100svh;
-  padding: calc(env(safe-area-inset-top, 0px) + 74px) 0 calc(env(safe-area-inset-bottom, 0px) + 40px);
+  padding: 0 0 calc(env(safe-area-inset-bottom, 0px) + 40px);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.5s ease;
@@ -651,6 +697,12 @@ html[lang="ar"] .scene-eyebrow {
 .page.is-visible {
   opacity: 1;
   pointer-events: auto;
+}
+.hero-page-wrapper {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
 }
 .page-card {
   margin: 22px auto clamp(54px, 8.5vw, 84px);
@@ -742,207 +794,246 @@ html[lang="ar"] .scene-eyebrow {
   color: #323D2E;
 }
 
-/* ── Names over the bride & groom film ── */
-.hero-frame {
+
+/* ════════════════════════════════════════════════════════════════
+   FULL-SCREEN HERO (Frameless, Responsive, Casual Script Kicker)
+   ════════════════════════════════════════════════════════════════ */
+.invitation-main {
   position: relative;
-  border-radius: 180px 180px 16px 16px;
-  padding: 1px;
-  background: linear-gradient(145deg, rgba(45, 58, 46, 0.28) 0%, rgba(255, 255, 255, 0.9) 35%, rgba(45, 58, 46, 0.16) 70%, rgba(255, 255, 255, 0.8) 100%);
-  box-shadow: 0 10px 25px -5px rgba(45, 58, 46, 0.12), 0 4px 12px -2px rgba(45, 58, 46, 0.06);
+  width: 100%;
 }
-.hero-matting {
+
+.hero-fullscreen {
   position: relative;
-  padding: clamp(10px, 2.6vw, 12px);
-  border-radius: calc(180px - 1px) calc(180px - 1px) 15px 15px;
-  background: #ffffff;
-  background-image: linear-gradient(180deg, #ffffff 0%, #fafbf9 100%);
-}
-.hero-window {
-  position: relative;
-  aspect-ratio: 9 / 14;
+  width: 100vw;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  min-height: 100vh;
+  min-height: 100svh;
+  height: 100vh;
+  height: 100svh;
   overflow: hidden;
-  border-radius: 170px 170px 12px 12px;
-  border: 1px solid rgba(45, 58, 46, 0.22);
-  background: #050505;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   isolation: isolate;
-  -webkit-mask-image: -webkit-radial-gradient(white, black);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  background: #000000;
 }
-.hero-media {
+
+.hero-fullscreen__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.hero-fullscreen__media .hero-cine {
+  position: absolute;
+  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+.hero-fullscreen__media .hero-media {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 30%;
-  pointer-events: none;
-  -webkit-user-select: none;
-  user-select: none;
-}
-.hero-media--video {
-  opacity: 0;
-  transition: opacity 0.8s ease;
-}
-.hero-media--video.is-playing {
-  opacity: 1;
+  object-position: center 25%;
 }
 
-/* ── Animated cinematic portrait ── */
-.hero-cine {
+.page.is-visible .hero-fullscreen__media {
+  animation: hero-cinematic-unveil 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hero-cinematic-unveil {
+  0% {
+    transform: scale(1.05);
+    filter: brightness(0.9);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+.page.is-visible .hero-fullscreen__content {
+  animation: hero-content-unveil 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hero-content-unveil {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Atmospheric Top and Bottom Gradients */
+.hero-gradient-top {
   position: absolute;
+  top: 0;
   left: 0;
   right: 0;
-  top: 17%;
-  bottom: 0;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.55) 9%, #000 22%);
-  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.55) 9%, #000 22%);
-}
-.hero-cine__img {
-  object-position: 57% 0%;
-  transform-origin: 56% 38%;
-  filter: contrast(1.04) saturate(1.02);
-  animation: cine-push 22s ease-in-out 2.6s infinite alternate;
-  will-change: transform;
-}
-.hero-cine.is-still .hero-cine__img {
-  animation: none;
-}
-@keyframes cine-push {
-  0% {
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-  100% {
-    transform: scale(1.1) translate3d(-1.6%, 1.2%, 0);
-  }
-}
-/* slow golden light sweep, like light moving across the ballroom */
-.hero-cine__sweep {
-  position: absolute;
-  top: -20%;
-  bottom: -20%;
-  left: 0;
-  width: 55%;
-  background: linear-gradient(100deg, rgba(255, 226, 160, 0) 0%, rgba(255, 226, 160, 0.16) 45%, rgba(255, 240, 205, 0.24) 50%, rgba(255, 226, 160, 0.16) 55%, rgba(255, 226, 160, 0) 100%);
-  mix-blend-mode: screen;
-  transform: translate3d(-130%, 0, 0) rotate(8deg);
-  animation: cine-sweep 11s ease-in-out 3.5s infinite;
-}
-@keyframes cine-sweep {
-  0%,
-  55% {
-    transform: translate3d(-130%, 0, 0) rotate(8deg);
-  }
-  100% {
-    transform: translate3d(260%, 0, 0) rotate(8deg);
-  }
-}
-/* breathing warm flare from the chandelier side */
-.hero-cine__flare {
-  position: absolute;
-  right: -18%;
-  top: 4%;
-  width: 70%;
-  height: 34%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 214, 150, 0.4), rgba(255, 214, 150, 0));
-  mix-blend-mode: screen;
-  animation: cine-flare 6.5s ease-in-out infinite alternate;
-}
-@keyframes cine-flare {
-  from {
-    opacity: 0.35;
-    transform: scale(0.94);
-  }
-  to {
-    opacity: 0.85;
-    transform: scale(1.06);
-  }
-}
-.hero-cine__sparkles {
-  position: absolute;
-  inset: 0;
-}
-.hero-cine__sparkles i {
-  position: absolute;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fffaf0 0%, #f3d9a0 45%, rgba(243, 217, 160, 0) 72%);
-  box-shadow: 0 0 6px 1px rgba(255, 228, 170, 0.55);
-  opacity: 0;
-  animation-name: cine-sparkle;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-}
-@keyframes cine-sparkle {
-  0%,
-  100% {
-    opacity: 0;
-    transform: translate3d(0, 0, 0) scale(0.4);
-  }
-  45% {
-    opacity: 0.95;
-    transform: translate3d(0, calc(var(--rise) * 0.5), 0) scale(1);
-  }
-  80% {
-    opacity: 0;
-    transform: translate3d(0, var(--rise), 0) scale(0.6);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-cine__img,
-  .hero-cine__sweep,
-  .hero-cine__flare,
-  .hero-cine__sparkles i {
-    animation: none !important;
-  }
-}
-.hero-glow {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
+  height: clamp(120px, 18vh, 180px);
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.45) 0%,
+    rgba(0, 0, 0, 0.18) 60%,
+    rgba(0, 0, 0, 0) 100%
+  );
   pointer-events: none;
-  background:
-    radial-gradient(60% 26% at 50% 12%, rgba(255, 214, 140, 0.16), rgba(255, 214, 140, 0) 70%),
-    radial-gradient(90% 40% at 50% 0%, rgba(60, 40, 12, 0.35), rgba(0, 0, 0, 0) 80%);
-}
-.hero-shade {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background:
-    linear-gradient(0deg, rgba(6, 4, 0, 0.92) 0%, rgba(6, 4, 0, 0.6) 12%, rgba(6, 4, 0, 0) 26%),
-    radial-gradient(120% 85% at 50% 55%, rgba(0, 0, 0, 0) 58%, rgba(0, 0, 0, 0.42) 100%);
-}
-.hero-hairline {
-  position: absolute;
-  inset: 6px;
   z-index: 2;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: calc(170px - 6px) calc(170px - 6px) 8px 8px;
-  pointer-events: none;
 }
-.hero-text {
+
+.hero-gradient-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: clamp(240px, 45vh, 460px);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.22) 30%,
+    rgba(255, 255, 255, 0.68) 62%,
+    rgba(255, 255, 255, 0.95) 86%,
+    #ffffff 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Overlaid Typography on the Hero */
+.hero-fullscreen__content {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+  padding: 0 clamp(16px, 5vw, 40px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Invitation section seamlessly emerging below the gradient */
+.invitation-intro {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  padding: clamp(16px, 3.5vw, 36px) 18px clamp(54px, 8vw, 84px);
+  text-align: center;
+  color: #323D2E;
+}
+.invitation-intro__container {
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+/* Bismillah in original Arabic Quran font & color */
+.verse-bismillah {
+  font-family: var(--font-arabic), serif;
+  font-size: clamp(24px, 6.2vw, 36px);
+  line-height: 1.6;
+  font-weight: 700;
+  color: #323D2E;
+  margin-bottom: clamp(16px, 3.2vw, 26px);
+  text-align: center;
+}
+
+/* Preview Hero Bleed for envelope unboxing */
+.preview-hero-bleed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 15;
+  overflow: hidden;
+  border-radius: 4px 4px 0 0;
+}
+.preview-hero-bleed .hero-cine {
+  position: absolute;
+  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+.preview-hero-bleed .hero-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+.preview-hero-gradient {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 55%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.8) 60%, #ffffff 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+.preview-hero-text {
   position: absolute;
   inset: 0;
   z-index: 3;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 15% 28px 7%;
+  justify-content: flex-end;
+  padding: 14px 12px;
   text-align: center;
 }
 .hero-kicker {
-  font-family: var(--font-cinzel);
-  font-size: 8.5px;
-  line-height: 1.8;
-  letter-spacing: 0.26em;
-  padding-left: 0.26em;
-  font-weight: 600;
+  font-family: 'Alex Brush', 'Great Vibes', 'Dancing Script', 'Caveat', cursive !important;
+  font-size: clamp(38px, 9.5vw, 62px) !important;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  padding-left: 0;
+  font-weight: 500;
   color: #ffffff;
-  text-transform: uppercase;
+  text-transform: none !important;
   text-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.9),
-    0 0 12px rgba(0, 0, 0, 0.75);
+    0 2px 6px rgba(0, 0, 0, 0.95),
+    0 0 18px rgba(0, 0, 0, 0.85),
+    0 0 32px rgba(0, 0, 0, 0.65);
+  margin-bottom: 2px;
+}
+html[lang="ar"] .hero-kicker {
+  font-family: 'Marhey', 'Aref Ruqaa', cursive, sans-serif !important;
+  font-size: clamp(34px, 8.5vw, 52px) !important;
+  font-weight: 700;
+  line-height: 1.3;
+  word-spacing: 0.1em;
+  margin-bottom: 4px;
+  letter-spacing: 0 !important;
+  text-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.95),
+    0 0 18px rgba(0, 0, 0, 0.85),
+    0 0 32px rgba(0, 0, 0, 0.65);
+}
+.preview-hero-text .hero-kicker {
+  font-size: clamp(14px, 3.8vw, 18px) !important;
+  margin-bottom: 0 !important;
 }
 .hero-names {
   margin-top: 8px;
@@ -1986,19 +2077,17 @@ html[lang="ar"] .footer-credits {
    Glassmorphic music toggle
    ════════════════════════════════════════════════════════════════ */
 .music {
-  position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 14px);
-  right: 14px;
-  z-index: 60;
+  position: relative;
+  top: auto;
+  right: auto;
+  left: auto;
+  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 10px;
-  opacity: 0;
-  transform: translate3d(0, -8px, 0);
-  pointer-events: none;
-  transition:
-    opacity 0.8s ease 0.6s,
-    transform 0.8s var(--ease-soft) 0.6s;
+  gap: 8px;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
 }
 .music.is-visible {
   opacity: 1;
@@ -2013,28 +2102,38 @@ html[lang="ar"] .footer-credits {
   height: 44px;
   border-radius: 50%;
   cursor: pointer;
-  background: rgba(50, 61, 46, 0.85);
-  border: 1px solid rgba(233, 205, 140, 0.45);
+  background: rgba(18, 26, 20, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.38);
   box-shadow:
-    0 10px 26px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  backdrop-filter: blur(14px) saturate(160%);
+    0 8px 26px rgba(0, 0, 0, 0.32),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.2);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   transform: translateZ(0);
   will-change: transform;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition:
+    transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 .music-btn:active {
   transform: scale(0.92) translateZ(0) !important;
   transition-duration: 70ms !important;
   transition-delay: 0s !important;
 }
+@media (hover: hover) {
+  .music-btn:hover {
+    background: rgba(18, 26, 20, 0.72);
+    border-color: rgba(255, 255, 255, 0.65);
+  }
+}
 .music-btn:focus-visible {
-  outline: 2px solid rgba(243, 223, 166, 0.9);
+  outline: 2px solid rgba(255, 255, 255, 0.8);
   outline-offset: 3px;
 }
 .eq {
@@ -2047,7 +2146,8 @@ html[lang="ar"] .footer-credits {
   width: 2.5px;
   height: 100%;
   border-radius: 2px;
-  background: linear-gradient(180deg, #f7e8bb, #c79d4f);
+  background: #ffffff !important;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
   transform-origin: 50% 100%;
   transform: scaleY(0.28);
   transition: transform 0.3s ease;
@@ -2098,10 +2198,13 @@ html[lang="ar"] .footer-credits {
   font-weight: 600;
   color: #ffffff;
   white-space: nowrap;
-  background: rgba(50, 61, 46, 0.85);
-  border: 1px solid rgba(233, 205, 140, 0.25);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: rgba(18, 26, 20, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow:
+    0 8px 26px rgba(0, 0, 0, 0.32),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
   opacity: 0;
   transform: translate3d(10px, 0, 0);
   transition:
@@ -2153,9 +2256,10 @@ html[lang="ar"] .footer-credits {
    Language toggle + soft cross-fade while switching
    ════════════════════════════════════════════════════════════════ */
 .lang-btn {
-  position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 14px);
-  left: 14px;
+  position: relative;
+  top: auto;
+  right: auto;
+  left: auto;
   z-index: 70;
   display: inline-flex;
   align-items: center;
@@ -2166,23 +2270,26 @@ html[lang="ar"] .footer-credits {
   cursor: pointer;
   direction: ltr;
   color: #ffffff;
-  background: rgba(50, 61, 46, 0.85);
-  border: 1px solid rgba(233, 205, 140, 0.45);
+  background: rgba(18, 26, 20, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.38);
   box-shadow:
-    0 10px 26px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
+    0 8px 26px rgba(0, 0, 0, 0.32),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.2);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transform: translate3d(0, -8px, 0);
-  opacity: 0;
-  pointer-events: none;
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
   will-change: transform;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   transition:
     opacity 0.6s ease 0.4s,
     transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.2s ease,
     border-color 0.2s ease;
 }
 .lang-btn.is-visible {
@@ -2197,11 +2304,12 @@ html[lang="ar"] .footer-credits {
 }
 @media (hover: hover) {
   .lang-btn:hover {
-    border-color: rgba(243, 223, 166, 0.8);
+    background: rgba(18, 26, 20, 0.72);
+    border-color: rgba(255, 255, 255, 0.65);
   }
 }
 .lang-btn:focus-visible {
-  outline: 2px solid rgba(243, 223, 166, 0.9);
+  outline: 2px solid rgba(255, 255, 255, 0.8);
   outline-offset: 3px;
 }
 .lang-btn__icon {
@@ -2217,13 +2325,15 @@ html[lang="ar"] .footer-credits {
   letter-spacing: 0.14em;
   line-height: 1;
   text-transform: uppercase;
+  color: #ffffff;
 }
 .lang-btn[lang="ar"] .lang-btn__label {
-  font-family: "El Messiri", "Amiri", sans-serif;
-  font-size: 15px;
-  font-weight: 600;
+  font-family: "Aref Ruqaa", "Aref Ruqaa Ink", serif !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
   letter-spacing: 0;
-  padding-top: 2px;
+  padding-top: 1px;
+  color: #ffffff !important;
 }
 .music {
   direction: ltr;
@@ -2336,13 +2446,16 @@ html[lang="ar"] .scene-hint {
 
 /* Hero Couple Names ("أحمد & آية") — خط رقعة فخم ذو حضور أصيل ودافئ */
 html[lang="ar"] .hero-kicker {
-  font-family: var(--font-ar-formal);
-  font-size: clamp(14px, 3.8vw, 18px);
-  font-weight: 600;
-  line-height: 1.6;
-  word-spacing: 0.16em;
-  margin-bottom: 2px;
+  font-family: 'Marhey', 'Aref Ruqaa', cursive, sans-serif;
+  font-size: clamp(21px, 5vw, 32px);
+  font-weight: 700;
+  line-height: 1.4;
+  word-spacing: 0.1em;
+  margin-bottom: 4px;
   letter-spacing: 0 !important;
+  text-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.85),
+    0 0 16px rgba(0, 0, 0, 0.7);
 }
 html[lang="ar"] .hero-names {
   margin-top: 4px;
@@ -2779,13 +2892,12 @@ html, body {
 }
 
 /* Responsive Floating Controls (Language & Music toggles) */
-.lang-btn {
-  top: max(10px, calc(env(safe-area-inset-top, 0px) + 10px));
-  left: max(10px, calc(env(safe-area-inset-left, 0px) + 10px));
-}
-.music {
-  top: max(10px, calc(env(safe-area-inset-top, 0px) + 10px));
-  right: max(10px, calc(env(safe-area-inset-right, 0px) + 10px));
+@media (max-width: 480px) {
+  .top-controls {
+    top: max(10px, calc(env(safe-area-inset-top, 0px) + 10px));
+    right: max(10px, calc(env(safe-area-inset-right, 0px) + 10px));
+    gap: 8px;
+  }
 }
 
 @media (max-width: 420px) {
@@ -2801,8 +2913,8 @@ html, body {
   .lang-btn__label {
     font-size: 10.5px;
   }
-  html[lang="ar"] .lang-btn__label {
-    font-size: 13px;
+  .lang-btn[lang="ar"] .lang-btn__label {
+    font-size: 16px !important;
   }
   .music-btn {
     width: 38px;
