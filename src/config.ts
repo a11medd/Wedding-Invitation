@@ -9,12 +9,6 @@ export const EVENT = {
   calendar: { year: 2027, monthIndex: 0, day: 27 },
 } as const;
 
-export const DRESS_COLORS = [
-  { color: '#6b1626', shade: '#3c0a14' },
-  { color: '#5f6a34', shade: '#343b17' },
-  { color: '#1a1a1a', shade: '#050505' },
-] as const;
-
 export const LINKS = {
   /** Verified: resolves to "Luasil hall | قاعه لوسيل" on Google Maps (31.4521, 31.6839). */
   maps: 'https://maps.app.goo.gl/oF9YF97TVqsm5eyd6',
@@ -22,7 +16,8 @@ export const LINKS = {
   whatsappNumber: '201111229962',
 } as const;
 
-export const whatsappUrl = (message: string) => `https://wa.me/${LINKS.whatsappNumber}?text=${encodeURIComponent(message)}`;
+export const whatsappUrl = (message: string) =>
+  `https://api.whatsapp.com/send?phone=${LINKS.whatsappNumber}&text=${encodeURIComponent(message)}`;
 
 export const VERSE =
   'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً';

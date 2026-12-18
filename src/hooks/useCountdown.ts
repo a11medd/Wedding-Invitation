@@ -5,15 +5,18 @@ export function useCountdown(targetISO: string) {
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
+    if (Date.now() >= target) return;
     let timer = 0;
     const tick = () => {
-      setNow(Date.now());
+      const current = Date.now();
+      setNow(current);
+      if (current >= target) return;
       // re-align with the wall-clock second so all tiles flip together
-      timer = window.setTimeout(tick, 1000 - (Date.now() % 1000) + 8);
+      timer = window.setTimeout(tick, 1000 - (current % 1000) + 8);
     };
     timer = window.setTimeout(tick, 1000 - (Date.now() % 1000) + 8);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [target]);
 
   const diff = Math.max(0, target - now);
   return {

@@ -15,15 +15,15 @@ export interface Dict {
   cta: string;
   soundHint: string;
   openAria: string;
-  hero: { kicker: string; groom: string; bride: string; amp: string; namesAria: string; date: string };
+  hero: { kicker: string; groom: string; bride: string; amp: string; namesAria: string; date: string; scrollDown: string };
   invite: { title: string; salutation: string; message: string };
   countdown: { aria: string; kicker: string; title: string; subtitle: string; units: [string, string, string, string]; done: string };
-  calendar: { aria: string; title: string; monthYear: string; weekdays: string[]; caption: string; weddingDay: string };
+  calendar: { aria: string; title: string; monthYear: string; weekdays: string[]; caption: string; weddingDay: string; addToCalendar: string };
   schedule: { aria: string; kicker: string; title: string; items: Array<{ time: string; meridiem: string; title: string; note: string }> };
   venue: { aria: string; kicker: string; title: string; name: string; date: string; time: string; button: string };
-  guidelines: { aria: string; kicker: string; title: string; subtitle: string; items: Item[]; colors: string[]; colorsAria: string };
+  guidelines: { aria: string; kicker: string; title: string; subtitle: string; items: Item[] };
   gratitude: { aria: string; title: string; text: string; rsvp: string; rsvpNote: string; whatsappMessage: string };
-  footer: { date: string; credits?: string };
+  footer: { date: string; credits?: string; share: string; copied: string };
   music: { play: string; mute: string };
 }
 
@@ -38,12 +38,12 @@ const en: Dict = {
   cta: 'Click To Open',
   soundHint: 'For the full experience, kindly turn your sound on',
   openAria: 'Open the wedding invitation of Ahmed and Aya',
-  hero: { kicker: 'Our Wedding', groom: 'Ahmed', bride: 'Aya', amp: '&', namesAria: 'Ahmed and Aya', date: '27 · 01 · 2027' },
+  hero: { kicker: 'Our Wedding', groom: 'Ahmed', bride: 'Aya', amp: '&', namesAria: 'Ahmed and Aya', date: '27 · 01 · 2027', scrollDown: 'Scroll to invitation details' },
   invite: {
     title: 'Wedding Invitation',
     salutation: 'Dear Family & Friends',
     message:
-      'We are thrilled and honored to invite you to celebrate the most magical night of our lives and share the joyful beginning of our journey together.',
+      'With full hearts, we would be honored to have you by our side as we celebrate our wedding and begin our life together.',
   },
   countdown: {
     aria: 'Countdown to the wedding',
@@ -60,12 +60,13 @@ const en: Dict = {
     weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
     caption: 'Wednesday, January 27, 2027',
     weddingDay: 'Wednesday, January 27 — our wedding day',
+    addToCalendar: 'Add to Calendar',
   },
   schedule: {
     aria: 'Schedule',
     kicker: 'Schedule',
     title: 'The Celebration',
-    items: [{ time: '8:00', meridiem: 'PM', title: 'Doors Open & Guest Arrival', note: 'Until the night comes to an end!' }],
+    items: [{ time: '8:00', meridiem: 'PM', title: 'Doors Open & Guest Arrival', note: 'Celebrating until the evening draws to a close' }],
   },
   venue: {
     aria: 'Venue',
@@ -80,11 +81,11 @@ const en: Dict = {
     aria: 'Event guidelines',
     kicker: 'Good to Know',
     title: 'Event Guidelines',
-    subtitle: 'A few thoughtful details to ensure a magical evening for everyone',
+    subtitle: 'A few small details to help everyone enjoy the evening',
     items: [
       {
         title: 'Dress Code',
-        text: 'We are delighted to have you join us at your finest and in the colors that reflect your joy; your presence is the most cherished part of our night.',
+        text: 'Come dressed in your finest, in whatever colors make you happy. Having you with us matters far more than what you wear.',
       },
       {
         title: 'Personal Invitation',
@@ -92,21 +93,19 @@ const en: Dict = {
       },
       {
         title: 'Adults Only',
-        text: 'To ensure a relaxing and delightful evening for everyone, our wedding is an adults-only celebration.',
+        text: 'As much as we love your little ones, our celebration is an adults-only evening.',
       },
     ],
-    colors: ['Burgundy', 'Olive Green', 'Classic Black'],
-    colorsAria: 'Suggested colours',
   },
   gratitude: {
     aria: 'With love and gratitude',
     title: 'With Love & Gratitude',
     text: 'Your presence is the most cherished part of our love story',
     rsvp: 'RSVP',
-    rsvpNote: 'Click here to confirm attendance via WhatsApp',
-    whatsappMessage: "Hello, I would like to confirm my attendance for Ahmed & Aya's Wedding.",
+    rsvpNote: 'Confirm your attendance via WhatsApp',
+    whatsappMessage: 'I’m coming! Get the food ready, turn up the DJ, and leave the rest to me 😂❤️',
   },
-  footer: { date: 'Wednesday · 27 January 2027', credits: 'Designed with love by Ahmed Osama' },
+  footer: { date: 'Wednesday · 27 January 2027', credits: 'Designed with love by Ahmed Osama', share: 'Share Invitation', copied: 'Link Copied' },
   music: { play: 'Play background music', mute: 'Mute background music' },
 };
 
@@ -121,7 +120,7 @@ const ar: Dict = {
   cta: 'اضغط لفتح الدعوة',
   soundHint: 'لتجربة أجمل، يُرجى تشغيل الصوت',
   openAria: 'افتح دعوة زفاف أحمد & آية',
-  hero: { kicker: 'زفافنا', groom: 'أحمد', bride: 'آية', amp: '&', namesAria: 'أحمد & آية', date: '٢٧ يناير ٢٠٢٧' },
+  hero: { kicker: 'زفافنا', groom: 'أحمد', bride: 'آية', amp: '&', namesAria: 'أحمد & آية', date: '٢٧ يناير ٢٠٢٧', scrollDown: 'انتقل إلى تفاصيل الدعوة' },
   invite: {
     title: 'دعوة زفاف',
     salutation: 'أهلنا وأصدقاءنا الأعزاء',
@@ -139,15 +138,16 @@ const ar: Dict = {
     aria: 'احفظوا التاريخ',
     title: 'احفظوا التاريخ',
     monthYear: 'يناير ٢٠٢٧',
-    weekdays: ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'],
+    weekdays: ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'],
     caption: 'الأربعاء، ٢٧ يناير ٢٠٢٧',
     weddingDay: 'الأربعاء ٢٧ يناير — يوم زفافنا',
+    addToCalendar: 'أضف إلى التقويم',
   },
   schedule: {
     aria: 'البرنامج',
     kicker: 'البرنامج',
     title: 'الاحتفال',
-    items: [{ time: '٨:٠٠', meridiem: 'مساءً', title: 'فتح الأبواب واستقبال الضيوف', note: 'حتى نهاية الليلة!' }],
+    items: [{ time: '٨:٠٠', meridiem: 'مساءً', title: 'فتح الأبواب واستقبال الضيوف', note: 'نحتفل معًا حتى ختام السهرة' }],
   },
   venue: {
     aria: 'القاعة',
@@ -162,11 +162,11 @@ const ar: Dict = {
     aria: 'إرشادات الحفل',
     kicker: 'معلومات تهمّك',
     title: 'إرشادات الحفل',
-    subtitle: 'بعض التفاصيل البسيطة لضمان أمسية ساحرة للجميع',
+    subtitle: 'تفاصيل بسيطة ليستمتع الجميع بالسهرة',
     items: [
       {
         title: 'قواعد اللباس',
-        text: 'يسعدنا حضوركم بكامل أناقتكم وبالألوان التي تعبّر عن بهجتكم، فوجودكم هو أجمل تفاصيل ليلتنا.',
+        text: 'يسعدنا حضوركم بكامل أناقتكم وبالألوان التي تحبونها، فوجودكم معنا أهم عندنا من أي تفصيلة.',
       },
       {
         title: 'دعوة شخصية',
@@ -174,21 +174,19 @@ const ar: Dict = {
       },
       {
         title: 'للكبار فقط',
-        text: 'حرصًا على أمسية هادئة وممتعة للجميع، حفل زفافنا مخصّص للكبار فقط.',
+        text: 'مع كامل محبتنا لأطفالكم، نرجو تفهّمكم أن الحفل مخصّص للكبار فقط.',
       },
     ],
-    colors: ['نبيتي', 'زيتي', 'أسود كلاسيكي'],
-    colorsAria: 'الألوان المقترحة',
   },
   gratitude: {
     aria: 'مع خالص الحب والامتنان',
     title: 'مع خالص الحب والامتنان',
     text: 'حضوركم هو أغلى ما في قصة حبنا',
     rsvp: 'تأكيد الحضور',
-    rsvpNote: 'اضغط هنا لتأكيد الحضور عبر واتساب',
-    whatsappMessage: 'مرحبًا، أودّ تأكيد حضوري لحفل زفاف أحمد & آية.',
+    rsvpNote: 'أكّدوا حضوركم عبر واتساب',
+    whatsappMessage: 'أنا جاي/جاية، جهّزوا الأكل وعلّوا الـ DJ وسيبوا الباقي علينا 😂❤️',
   },
-  footer: { date: 'الأربعاء · ٢٧ يناير ٢٠٢٧', credits: 'صُمم بحب بواسطة أحمد أسامة' },
+  footer: { date: 'الأربعاء · ٢٧ يناير ٢٠٢٧', credits: 'صُمم بحب بواسطة أحمد أسامة', share: 'مشاركة الدعوة', copied: 'تم نسخ الرابط' },
   music: { play: 'تشغيل الموسيقى', mute: 'كتم الموسيقى' },
 };
 

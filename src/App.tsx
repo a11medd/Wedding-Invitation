@@ -2,15 +2,12 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { EnvelopeScene, type Stage } from './components/Envelope';
 import { InvitationCard } from './components/InvitationCard';
 import { Backdrop, Countdown, Footer, Gratitude, Guidelines, LangToggle, MusicToggle, SaveTheDate, Schedule, Venue } from './components/Sections';
-import { useLang } from './i18n';
 import { useMusic } from './hooks/useMusic';
 import { computeGeo, readViewport } from './lib/geometry';
 
-export type Stage = 'sealed' | 'opening' | 'reveal' | 'done';
-
-/** Unboxing choreography: original relaxed, majestic timing */
+/** Unboxing choreography: majestic slow envelope opening, gentle invitation reveal */
 const NEXT: Partial<Record<Stage, Stage>> = { opening: 'reveal', reveal: 'done' };
-const DURATION: Partial<Record<Stage, number>> = { opening: 4000, reveal: 1200 };
+const DURATION: Partial<Record<Stage, number>> = { opening: 3600, reveal: 1400 };
 
 export default function App() {
   const isDirectOpen = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('open') === 'true';
@@ -18,7 +15,6 @@ export default function App() {
   const [ready, setReady] = useState(() => isDirectOpen);
   const [geo, setGeo] = useState(() => computeGeo(readViewport()));
   const music = useMusic();
-  const { t } = useLang();
   const pageCardRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef(stage);
   stageRef.current = stage;
@@ -50,19 +46,22 @@ export default function App() {
     };
   }, []);
 
-  // Advance through the stages.
+  // Advance through the stages (shortened when reduced motion is preferred).
   useEffect(() => {
     const next = NEXT[stage];
     if (!next) return;
-    const ms = DURATION[stage] ?? 1000;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const ms = reduced ? 180 : (DURATION[stage] ?? 1000);
     const timer = window.setTimeout(() => setStage(next), ms);
     return () => window.clearTimeout(timer);
   }, [stage]);
 
-  // Lock scrolling until the invitation is fully revealed.
+  // Lock scrolling until the invitation is fully revealed & sync mobile status-bar color.
   useEffect(() => {
     document.documentElement.classList.toggle('is-locked', stage !== 'done');
-    if (stage === 'rising') window.scrollTo(0, 0);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', stage === 'sealed' ? '#2D3A2E' : '#ffffff');
+    if (stage === 'reveal') window.scrollTo(0, 0);
     if (stage === 'done') setGeo(computeGeo(readViewport()));
   }, [stage]);
 
@@ -77,7 +76,7 @@ export default function App() {
     }
   }, [music]);
 
-  const pageVisible = stage === 'handoff' || stage === 'settle' || stage === 'done';
+  const pageVisible = stage === 'reveal' || stage === 'done';
 
   return (
     <>
@@ -85,7 +84,7 @@ export default function App() {
 
       <main className={`page${pageVisible ? ' is-visible' : ''}`} aria-hidden={!pageVisible}>
         <div ref={pageCardRef} className="hero-page-wrapper">
-          <InvitationCard preview={false} />
+          <InvitationCard />
         </div>
 
         <Countdown />
@@ -99,9 +98,9 @@ export default function App() {
 
       {stage !== 'done' && <EnvelopeScene stage={stage} geo={geo} ready={ready} onOpen={open} targetRef={pageCardRef} />}
 
-      <div className={`top-controls${stage !== 'sealed' ? ' is-visible' : ''}`}>
-        <MusicToggle status={music.status} visible={stage !== 'sealed'} onToggle={music.toggle} />
-        <LangToggle visible={stage !== 'sealed'} />
+      <div className={`top-controls${stage === 'reveal' || stage === 'done' ? ' is-visible' : ''}`}>
+        <MusicToggle status={music.status} visible={stage === 'reveal' || stage === 'done'} onToggle={music.toggle} />
+        <LangToggle visible={stage === 'reveal' || stage === 'done'} />
       </div>
     </>
   );

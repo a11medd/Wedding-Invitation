@@ -4,9 +4,9 @@ import { useCountdown } from '../hooks/useCountdown';
 import type { MusicStatus } from '../hooks/useMusic';
 import { useLang } from '../i18n';
 import { mulberry32 } from '../lib/shapes';
-import { ClockIcon, DiamondMark, FleuronRow, GuidelineGlyph, NoteIcon, PinIcon, StarMark, WhatsAppIcon, InstagramIcon } from './Ornaments';
+import { ClockIcon, DiamondMark, FleuronRow, GuidelineGlyph, NoteIcon, PinIcon, WhatsAppIcon, InstagramIcon } from './Ornaments';
 import { Reveal } from './Reveal';
-import { WaxSeal, RsvpSeal } from './WaxSeal';
+import { RsvpSeal } from './WaxSeal';
 import { TornDivider } from './TornDivider';
 
 /* ───────────────────────── Backdrop ───────────────────────── */
@@ -117,6 +117,46 @@ export function Countdown() {
 
 /* ───────────────────────── Save The Date · Calendar ───────────────────────── */
 
+function downloadWeddingIcs(summary: string, locationName: string) {
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Ahmed & Aya//Wedding Invitation//EN',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    'UID:ahmed-aya-wedding-20270127@invitation',
+    'DTSTAMP:20261218T000000Z',
+    'DTSTART:20270127T180000Z',
+    'DTEND:20270127T220000Z',
+    `SUMMARY:${summary}`,
+    `LOCATION:${locationName} (${LINKS.maps})`,
+    `DESCRIPTION:Wedding celebration at ${locationName}. Map: ${LINKS.maps}`,
+    'BEGIN:VALARM',
+    'ACTION:DISPLAY',
+    'TRIGGER:-P1D',
+    `DESCRIPTION:${summary} — Tomorrow at 8:00 PM`,
+    'END:VALARM',
+    'BEGIN:VALARM',
+    'ACTION:DISPLAY',
+    'TRIGGER:-PT2H',
+    `DESCRIPTION:${summary} — Doors open in 2 hours`,
+    'END:VALARM',
+    'END:VEVENT',
+    'END:VCALENDAR',
+  ].join('\r\n');
+
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Ahmed-and-Aya-Wedding.ics';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export function SaveTheDate() {
   const { t, num } = useLang();
   const c = t.calendar;
@@ -126,6 +166,10 @@ export function SaveTheDate() {
     const count = new Date(Date.UTC(year, monthIndex + 1, 0)).getUTCDate();
     return [...Array<null>(first).fill(null), ...Array.from({ length: count }, (_, i) => i + 1)];
   }, [year, monthIndex]);
+
+  const onAddToCalendar = () => {
+    downloadWeddingIcs(`${t.hero.groom} & ${t.hero.bride} — ${t.invite.title}`, t.venue.name);
+  };
 
   return (
     <section className="section lang-fade" aria-label={c.aria}>
@@ -159,6 +203,13 @@ export function SaveTheDate() {
             )}
           </div>
           <p className="calendar-caption">{c.caption}</p>
+          <button type="button" className="calendar-btn" onClick={onAddToCalendar}>
+            <svg className="calendar-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="4.5" width="18" height="16.5" rx="2.5" />
+              <path d="M16 2.5v4M8 2.5v4M3 9.5h18M12 13v4M10 15h4" />
+            </svg>
+            <span>{c.addToCalendar}</span>
+          </button>
         </div>
       </Reveal>
 
@@ -298,6 +349,31 @@ export function Gratitude() {
 
 export function Footer() {
   const { t } = useLang();
+  const [copied, setCopied] = useState(false);
+
+  const onShare = async () => {
+    const shareUrl = `${window.location.origin}${window.location.pathname}`;
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: t.docTitle,
+          text: `${t.hero.groom} & ${t.hero.bride} — ${t.footer.date}`,
+          url: shareUrl,
+        });
+        return;
+      } catch {
+        /* user cancelled or share unavailable — fall back to clipboard */
+      }
+    }
+    try {
+      await navigator.clipboard?.writeText(shareUrl);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      /* clipboard blocked */
+    }
+  };
+
   return (
     <>
       {/* Torn Paper Transition to Green Footer */}
@@ -325,9 +401,26 @@ export function Footer() {
             </p>
 
             {/* Date & Venue */}
-            <p className="footer-meta text-xs uppercase tracking-[0.2em] text-white/90 mb-6 font-medium">
+            <p className="footer-meta text-xs uppercase tracking-[0.2em] text-white/90 mb-5 font-medium">
               {t.footer.date} · {t.venue.name}
             </p>
+
+            {/* Share Invitation */}
+            <button type="button" className="footer-share-btn" onClick={onShare}>
+              <svg className="footer-share-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                {copied ? (
+                  <path d="M5 13l4 4L19 7" />
+                ) : (
+                  <>
+                    <circle cx="18" cy="5" r="2.5" />
+                    <circle cx="6" cy="12" r="2.5" />
+                    <circle cx="18" cy="19" r="2.5" />
+                    <path d="M8.3 13.3l7.4 4.4M15.7 6.3l-7.4 4.4" />
+                  </>
+                )}
+              </svg>
+              <span>{copied ? t.footer.copied : t.footer.share}</span>
+            </button>
 
             {/* Delicate Divider Line */}
             <div className="w-20 h-[1px] bg-white/20 mx-auto mb-6" />

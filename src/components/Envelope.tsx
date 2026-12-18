@@ -3,9 +3,9 @@ import type { Geo } from '../lib/geometry';
 import { useLang } from '../i18n';
 import { Flourish } from './Ornaments';
 import { WaxSeal } from './WaxSeal';
-import envelopeBack from '../assets/envelope-back.jpg';
-import leftFlapImg from '../assets/envelope-left-flap.png';
-import rightFlapImg from '../assets/envelope-right-flap.png';
+import envelopeBack from '../assets/envelope-back.webp';
+import leftFlapImg from '../assets/envelope-left-flap.webp';
+import rightFlapImg from '../assets/envelope-right-flap.webp';
 
 export type Stage = 'sealed' | 'opening' | 'reveal' | 'done';
 

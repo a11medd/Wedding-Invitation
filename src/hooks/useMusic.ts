@@ -50,28 +50,6 @@ function loadYouTubeApi(): Promise<YTNamespace> {
   return ytApiPromise;
 }
 
-function isSameOrigin(url: string) {
-  try {
-    return new URL(url, location.href).origin === location.origin;
-  } catch {
-    return false;
-  }
-}
-
-async function hasLocalTrack(url: string) {
-  if (!url) return false;
-  // A remote audio URL (e.g. your own CDN) is trusted; a load error falls back to YouTube.
-  if (/^https?:\/\//i.test(url) && !isSameOrigin(url)) return true;
-  if (!/^https?:$/.test(location.protocol)) return false;
-  try {
-    const res = await fetch(url, { method: 'HEAD', cache: 'no-store' });
-    const type = res.headers.get('content-type') ?? '';
-    return res.ok && /audio|mpeg|octet-stream/i.test(type);
-  } catch {
-    return false;
-  }
-}
-
 /**
  * Background-music engine.
  * 1. Uses a local audio file when present (most reliable, instant, no ads).
@@ -213,11 +191,13 @@ class MusicEngine {
     a.src = MUSIC.fileUrl;
     a.loop = true;
     a.preload = 'auto';
+    a.setAttribute('loop', '');
     a.setAttribute('playsinline', '');
     a.setAttribute('webkit-playsinline', '');
     a.volume = MUSIC.volume;
 
     const seekToVocals = () => {
+      if (this.startedOnce) return;
       try {
         if (a.currentTime < MUSIC.fileStartSeconds - 0.05) a.currentTime = MUSIC.fileStartSeconds;
       } catch {
@@ -228,16 +208,15 @@ class MusicEngine {
     a.addEventListener('canplay', () => {
       if (this.status === 'loading') this.setStatus('ready');
     });
+    // Fallback in case a browser fires ended despite loop=true
     a.addEventListener('ended', () => {
-      a.currentTime = MUSIC.fileStartSeconds;
-      if (this.want) void a.play().catch(() => undefined);
-    });
-    a.addEventListener('timeupdate', () => {
-      // Keep repeating continuously throughout the invite session
-      if (this.want && a.duration && a.currentTime >= a.duration - 0.25) {
-        a.currentTime = MUSIC.fileStartSeconds;
-        void a.play().catch(() => undefined);
+      if (!this.want) return;
+      try {
+        a.currentTime = 0;
+      } catch {
+        /* noop */
       }
+      void a.play().catch(() => undefined);
     });
     a.addEventListener('pause', () => {
       if (!this.want) {
@@ -292,6 +271,8 @@ class MusicEngine {
           disablekb: 1,
           fs: 0,
           iv_load_policy: 3,
+          loop: 1,
+          playlist: MUSIC.youtube[0].id,
           playsinline: 1,
           rel: 0,
           start: Math.floor(MUSIC.youtube[0].start),

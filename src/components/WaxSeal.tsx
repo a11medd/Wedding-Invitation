@@ -6,7 +6,7 @@ import { blobPath, useSafeId } from '../lib/shapes';
  * beaded ring and laurel embellishments — matching the white wax-seal
  * reference photograph.
  */
-export function WaxSeal({ className = '', glint = true }: { className?: string; glint?: boolean }) {
+export function WaxSeal({ className = '' }: { className?: string }) {
   const uid = useSafeId('seal');
   const id = (s: string) => `${uid}-${s}`;
   const url = (s: string) => `url(#${id(s)})`;
