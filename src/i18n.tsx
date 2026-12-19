@@ -38,7 +38,7 @@ const en: Dict = {
   cta: 'Click To Open',
   soundHint: 'For the full experience, kindly turn your sound on',
   openAria: 'Open the wedding invitation of Ahmed and Aya',
-  hero: { kicker: 'Our Wedding', groom: 'Ahmed', bride: 'Aya', amp: '&', namesAria: 'Ahmed and Aya', date: '27 · 01 · 2027', scrollDown: 'Scroll to invitation details' },
+  hero: { kicker: 'Our Wedding', groom: 'Ahmed', bride: 'Aya', amp: '&', namesAria: 'Ahmed and Aya', date: '27 · 01 · 2027', scrollDown: 'Scroll down to view the invitation' },
   invite: {
     title: 'Wedding Invitation',
     salutation: 'Dear Family & Friends',
@@ -103,7 +103,8 @@ const en: Dict = {
     text: 'Your presence is the most cherished part of our love story',
     rsvp: 'RSVP',
     rsvpNote: 'Confirm your attendance via WhatsApp',
-    whatsappMessage: 'I’m coming! Get the food ready, turn up the DJ, and leave the rest to me 😂❤️',
+    whatsappMessage:
+      'I confirm my attendance at Ahmed and Aya’s wedding on Wednesday, January 27, 2027.\nWith my warmest congratulations and best wishes for a lifetime of happiness. ❤️',
   },
   footer: { date: 'Wednesday · 27 January 2027', credits: 'Designed with love by Ahmed Osama', share: 'Share Invitation', copied: 'Link Copied' },
   music: { play: 'Play background music', mute: 'Mute background music' },
@@ -184,7 +185,8 @@ const ar: Dict = {
     text: 'حضوركم هو أغلى ما في قصة حبنا',
     rsvp: 'تأكيد الحضور',
     rsvpNote: 'أكّدوا حضوركم عبر واتساب',
-    whatsappMessage: 'أنا جاي/جاية، جهّزوا الأكل وعلّوا الـ DJ وسيبوا الباقي علينا 😂❤️',
+    whatsappMessage:
+      'أؤكد حضوري لحفل زفاف أحمد وآية يوم الأربعاء ٢٧ يناير ٢٠٢٧.\nمع خالص التهاني والتمنيات بالسعادة. ❤️',
   },
   footer: { date: 'الأربعاء · ٢٧ يناير ٢٠٢٧', credits: 'صُمم بحب بواسطة أحمد أسامة', share: 'مشاركة الدعوة', copied: 'تم نسخ الرابط' },
   music: { play: 'تشغيل الموسيقى', mute: 'كتم الموسيقى' },
