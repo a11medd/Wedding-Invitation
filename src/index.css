@@ -681,7 +681,8 @@ html[lang="ar"] .scene-eyebrow {
   width: 100%;
   height: 100%;
   z-index: 1;
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0.01px);
+  will-change: transform;
 }
 
 .hero-fullscreen__media .hero-cine {
