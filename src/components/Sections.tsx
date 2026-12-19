@@ -4,7 +4,7 @@ import { useCountdown } from '../hooks/useCountdown';
 import type { MusicStatus } from '../hooks/useMusic';
 import { useLang } from '../i18n';
 import { mulberry32 } from '../lib/shapes';
-import { ClockIcon, DiamondMark, FleuronRow, GuidelineGlyph, NoteIcon, PinIcon, WhatsAppIcon, InstagramIcon } from './Ornaments';
+import { ClockIcon, DiamondMark, FleuronRow, GuidelineGlyph, NoteIcon, PinIcon, WhatsAppIcon } from './Ornaments';
 import { Reveal } from './Reveal';
 import { RsvpSeal } from './WaxSeal';
 import { TornDivider } from './TornDivider';
@@ -347,6 +347,10 @@ export function Gratitude() {
 
 /* ───────────────────────── Footer — unified luxury dark green footer ───────────────────────── */
 
+const DESIGNER_WHATSAPP_NUMBER = '201099561048';
+const DESIGNER_WHATSAPP_MESSAGE = 'مرحبًا أحمد، أود الاستفسار عن إمكانية تصميم دعوة إلكترونية خاصة بالزفاف.';
+const DESIGNER_WHATSAPP_URL = `https://api.whatsapp.com/send?phone=${DESIGNER_WHATSAPP_NUMBER}&text=${encodeURIComponent(DESIGNER_WHATSAPP_MESSAGE)}`;
+
 export function Footer() {
   const { t } = useLang();
   const [copied, setCopied] = useState(false);
@@ -426,30 +430,21 @@ export function Footer() {
             <div className="w-20 h-[1px] bg-white/20 mx-auto mb-6" />
 
             {/* Credits (CRITICAL - DO NOT CHANGE) */}
-            <p className="footer-credits text-xs text-white/80 mb-4 flex items-center justify-center gap-1">
+            <p className="footer-credits text-xs text-white/80 mb-5 flex items-center justify-center gap-1">
               <span>{t.footer.credits}</span>
               <span className="text-white/90" aria-hidden="true">&#x2665;&#xFE0E;</span>
             </p>
 
-            {/* Social Icons */}
-            <div className="flex justify-center items-center gap-4">
-              <a 
-                href="https://www.instagram.com/a11med.osama?stkn=ZXA5anF3cTI4c3Bl&utm_source=qr" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                aria-label="Instagram"
-                className="w-9 h-9 rounded-full border border-white/25 flex items-center justify-center text-white/90 hover:bg-white/10 hover:text-white hover:border-white transition-transform duration-200 hover:-translate-y-0.5 active:scale-90 active:duration-75 touch-manipulation"
+            {/* Designer Contact CTA (WhatsApp only) */}
+            <div className="footer-inquiry">
+              <a
+                href={DESIGNER_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-whatsapp-btn"
               >
-                <InstagramIcon className="w-4 h-4" />
-              </a>
-              <a 
-                href="https://wa.me/201099561048" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                aria-label="WhatsApp"
-                className="w-9 h-9 rounded-full border border-white/25 flex items-center justify-center text-white/90 hover:bg-white/10 hover:text-white hover:border-white transition-transform duration-200 hover:-translate-y-0.5 active:scale-90 active:duration-75 touch-manipulation"
-              >
-                <WhatsAppIcon className="w-4 h-4" />
+                <WhatsAppIcon className="footer-whatsapp-btn__icon" />
+                <span>{t.footer.inquiryCta}</span>
               </a>
             </div>
           </div>

@@ -23,7 +23,13 @@ export interface Dict {
   venue: { aria: string; kicker: string; title: string; name: string; date: string; time: string; button: string };
   guidelines: { aria: string; kicker: string; title: string; subtitle: string; items: Item[] };
   gratitude: { aria: string; title: string; text: string; rsvp: string; rsvpNote: string; whatsappMessage: string };
-  footer: { date: string; credits?: string; share: string; copied: string };
+  footer: {
+    date: string;
+    credits?: string;
+    share: string;
+    copied: string;
+    inquiryCta: string;
+  };
   music: { play: string; mute: string };
 }
 
@@ -106,7 +112,13 @@ const en: Dict = {
     whatsappMessage:
       'I confirm my attendance at Ahmed and Aya’s wedding on Wednesday, January 27, 2027.\nWith my warmest congratulations and best wishes for a lifetime of happiness. ❤️',
   },
-  footer: { date: 'Wednesday · 27 January 2027', credits: 'Designed with love by Ahmed Osama', share: 'Share Invitation', copied: 'Link Copied' },
+  footer: {
+    date: 'Wednesday · 27 January 2027',
+    credits: 'Designed with love by Ahmed Osama',
+    share: 'Share Invitation',
+    copied: 'Link Copied',
+    inquiryCta: 'Create Yours',
+  },
   music: { play: 'Play background music', mute: 'Mute background music' },
 };
 
@@ -188,7 +200,13 @@ const ar: Dict = {
     whatsappMessage:
       'أؤكد حضوري لحفل زفاف أحمد وآية يوم الأربعاء ٢٧ يناير ٢٠٢٧.\nمع خالص التهاني والتمنيات بالسعادة. ❤️',
   },
-  footer: { date: 'الأربعاء · ٢٧ يناير ٢٠٢٧', credits: 'صُمم بحب بواسطة أحمد أسامة', share: 'مشاركة الدعوة', copied: 'تم نسخ الرابط' },
+  footer: {
+    date: 'الأربعاء · ٢٧ يناير ٢٠٢٧',
+    credits: 'صُمم بحب بواسطة أحمد أسامة',
+    share: 'مشاركة الدعوة',
+    copied: 'تم نسخ الرابط',
+    inquiryCta: 'صمّم دعوتك',
+  },
   music: { play: 'تشغيل الموسيقى', mute: 'كتم الموسيقى' },
 };
 

@@ -1885,6 +1885,76 @@ html[lang="ar"] .footer-share-btn {
   text-transform: none;
 }
 
+/* Compact designer WhatsApp pill button in footer (proportional to credit line) */
+.footer-inquiry {
+  display: flex;
+  justify-content: center;
+}
+.footer-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: fit-content;
+  min-height: 28px;
+  padding: 6px 10px;
+  max-width: calc(100% - 32px);
+  border-radius: 999px;
+  border: 1px solid rgba(45, 58, 46, 0.16);
+  background: #ffffff;
+  color: #2D3A2E;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  font-family: var(--font-garamond);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.footer-whatsapp-btn:hover {
+  background: #f7f8f7;
+  border-color: rgba(45, 58, 46, 0.28);
+  transform: translateY(-1px);
+}
+.footer-whatsapp-btn:active {
+  transform: scale(0.96);
+}
+.footer-whatsapp-btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 3px;
+}
+.footer-whatsapp-btn__icon {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  color: #2D3A2E;
+}
+@media (max-width: 600px) {
+  .footer-whatsapp-btn {
+    padding: 5px 9px;
+  }
+  .footer-whatsapp-btn__icon {
+    width: 11.5px;
+    height: 11.5px;
+  }
+}
+html[lang="ar"] .footer-whatsapp-btn {
+  font-family: var(--font-ar-formal);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0 !important;
+  text-transform: none;
+}
+
 /* Subtle hero scroll indicator (pure-CSS vertical dash in #2D3A2E) */
 .hero-scroll-cue {
   position: absolute;
