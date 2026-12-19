@@ -1884,7 +1884,7 @@ html[lang="ar"] .footer-share-btn {
   text-transform: none;
 }
 
-/* Subtle hero scroll indicator (Lottie in #2D3A2E) */
+/* Subtle hero scroll indicator (pure-CSS vertical dash in #2D3A2E) */
 .hero-scroll-cue {
   position: absolute;
   bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 12px));
@@ -1902,7 +1902,7 @@ html[lang="ar"] .footer-share-btn {
   background: transparent;
   color: #2D3A2E;
   cursor: pointer;
-  opacity: 0.82;
+  opacity: 0.88;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   transition: opacity 0.45s ease, transform 0.2s ease;
@@ -1910,6 +1910,9 @@ html[lang="ar"] .footer-share-btn {
 .hero-scroll-cue.is-hidden {
   opacity: 0;
   pointer-events: none;
+}
+.hero-scroll-cue.is-hidden .hero-scroll-cue__dash {
+  animation-play-state: paused;
 }
 .hero-scroll-cue:hover {
   opacity: 1;
@@ -1921,21 +1924,57 @@ html[lang="ar"] .footer-share-btn {
   outline: 2px solid rgba(45, 58, 46, 0.65);
   outline-offset: 2px;
 }
-.hero-scroll-cue__anim {
+.hero-scroll-cue__dash {
   display: block;
-  width: 36px;
-  height: 36px;
+  width: 2.5px;
+  height: 12px;
+  border-radius: 999px;
+  background: #2D3A2E;
   pointer-events: none;
+  animation: scroll-dash-glide 3.5s cubic-bezier(0.35, 0, 0.25, 1) infinite;
 }
-.hero-scroll-cue__anim svg {
-  width: 100% !important;
-  height: 100% !important;
-  display: block;
+@keyframes scroll-dash-glide {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  6% {
+    opacity: 1;
+    transform: translate3d(0, 8px, 0);
+  }
+  12% {
+    opacity: 1;
+    transform: translate3d(0, 8px, 0);
+  }
+  26% {
+    opacity: 1;
+    transform: translate3d(0, 10px, 0);
+  }
+  56% {
+    opacity: 1;
+    transform: translate3d(0, -8px, 0);
+  }
+  67% {
+    opacity: 1;
+    transform: translate3d(0, -7px, 0);
+  }
+  78%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -7px, 0);
+  }
 }
 @media (max-width: 600px) {
-  .hero-scroll-cue__anim {
-    width: 30px;
-    height: 30px;
+  .hero-scroll-cue__dash {
+    width: 2.25px;
+    height: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-cue__dash {
+    animation: none;
+    opacity: 0.85;
+    transform: none;
   }
 }
 .footer-couple-names {
